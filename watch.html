@@ -566,7 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }, 3000);
 });
 
-// ✅ Fungsi Modal Iklan — DIPINDAH KE LUAR agar aman
+// ✅ Fungsi Modal Iklan — Tampilan Modern
 function tampilkanModalIklan() {
   const domains = [
     "https://rajarayap.com",
@@ -696,7 +696,6 @@ function tampilkanModalIklan() {
     "https://ptdwiprima.blogspot.com"
   ];
   const randomDomain = domains[Math.floor(Math.random() * domains.length)];
-
   const iframe = document.getElementById("filmIframe");
 
   const modal = document.createElement("div");
@@ -709,49 +708,64 @@ function tampilkanModalIklan() {
 
   modal.innerHTML = `
     <div style="
-      background: #ffffff; color: #000000; width: 90%; max-width: 420px;
-      border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+      background: #ffffff; color: #1f2937; width: 90%; max-width: 420px;
+      border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      border: 1px solid #f3f4f6;
     ">
-      <div style="
-        background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
-        padding: 14px 20px; display: flex; justify-content: space-between;
-        align-items: center;
-      ">
-        <span style="font-weight: 600; font-size: 15px;">📢 Informasi</span>
-        <button id="tutupModal" style="
-          background: none; border: none; color: #fff; font-size: 24px;
-          cursor: pointer; line-height: 1; opacity: 0.8;
-        ">&times;</button>
-      </div>
-      <div style="padding: 24px 20px; text-align: center;">
-        <p style="font-size: 15px; margin-bottom: 20px; line-height: 1.5;">
-          Terima kasih sudah mendukung kami! 🙏<br>
-          Silakan pilih:
+      <div style="padding: 28px 24px 20px; text-align: center;">
+        <img src="https://tukarfollow.web.id/banner/tukarfollow.icon.webp" alt="Logo" style="width: 64px; height: 64px; border-radius: 12px; margin-bottom: 12px;">
+        
+        <span style="
+          display: inline-block; background: #dbeafe; color: #1d4ed8;
+          font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px;
+          margin-bottom: 16px; letter-spacing: 0.5px;
+        ">REKOMENDASI</span>
+        
+        <h3 style="font-size: 18px; font-weight: 700; margin: 0 0 10px 0; color: #111827;">
+          Terima Kasih Sudah Mendukung Kami!
+        </h3>
+        
+        <p style="font-size: 14px; color: #6b7280; line-height: 1.6; margin-bottom: 24px;">
+          Pilih salah satu opsi di bawah untuk melanjutkan
         </p>
-        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        
+        <div style="display: flex; flex-direction: column; gap: 10px;">
           <button id="bukaIklan" style="
-            background: #2563eb; color: #fff; border: none; padding: 10px 24px;
-            border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer;
-          ">
+            background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+            border: none; padding: 12px 20px; border-radius: 10px; font-size: 15px;
+            font-weight: 600; cursor: pointer; width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+          " onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 4px 12px rgba(37,99,235,0.3)'"
+             onmouseout="this.style.transform='';this.style.boxShadow=''">
             ✅ Buka Halaman Baru
           </button>
+          
           <button id="lewatiModal" style="
-            background: #e5e7eb; color: #374151; border: none; padding: 10px 24px;
-            border-radius: 8px; font-size: 15px; cursor: pointer;
-          ">
+            background: #f3f4f6; color: #374151; border: none; padding: 12px 20px;
+            border-radius: 10px; font-size: 15px; cursor: pointer; width: 100%;
+            font-weight: 500; transition: background 0.2s;
+          " onmouseover="this.style.background='#e5e7eb'"
+             onmouseout="this.style.background='#f3f4f6'">
             ▶️ Langsung Tonton
           </button>
         </div>
+      </div>
+      
+      <div style="
+        background: #f9fafb; padding: 12px; text-align: center;
+        font-size: 12px; color: #9ca3af; border-top: 1px solid #f3f4f6;
+      ">
+        tukarfollow.web.id
       </div>
     </div>
   `;
 
   document.body.appendChild(modal);
 
-  document.getElementById("tutupModal").onclick = () => {
+  document.getElementById("tutupModal")?.addEventListener("click", () => {
     modal.remove();
     iframe.style.display = "block";
-  };
+  });
 
   document.getElementById("lewatiModal").onclick = () => {
     modal.remove();
@@ -766,7 +780,7 @@ function tampilkanModalIklan() {
 }
 </script>
 
-    
+
     <div class="watermark-logo">
       <img
         src="https://tukarfollow.web.id/banner/tukarfollow.icon.webp"
