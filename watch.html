@@ -533,32 +533,42 @@
       <div class="clickable-subtitle-area"></div>
     </div>
 
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const iframe = document.getElementById("filmIframe");
-        const videoWrapper = document.getElementById("videoWrapper");
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const iframe = document.getElementById("filmIframe");
+  const videoWrapper = document.getElementById("videoWrapper");
 
-        // Buat layer dummy gambar
-        const dummyLayer = document.createElement("div");
-        dummyLayer.style.cssText = `
-          position:fixed;top:0;left:0;width:100%;height:100%;
-          background:url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAkJiGKw5otYyJgpBBtop9PZXrNpbMHJUvpja586ANY4sU_n6YWV7axeh02uKQtvfBWJlXCUS67JR6xIuvx_o7__3JZMmz9lFrnB78WQkymFMzqPJE4L2x4uPWH2fNsKJsACIdaQTaVTW4DK1QIgmSJqUzg0DkXIux4DANoKd5QGoQxWwyrxEXEJkBC5U/s1500/segera-dimulai.webp') center/cover no-repeat;
-          z-index:9999;
-        `;
-        videoWrapper.appendChild(dummyLayer);
+  // Buat layer dummy gambar
+  const dummyLayer = document.createElement("div");
+  dummyLayer.style.cssText = `
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAkJiGKw5otYyJgpBBtop9PZXrNpbMHJUvpja586ANY4sU_n6YWV7axeh02uKQtvfBWJlXCUS67JR6xIuvx_o7__3JZMmz9lFrnB78WQkymFMzqPJE4L2x4uPWH2fNsKJsACIdaQTaVTW4DK1QIgmSJqUzg0DkXIux4DANoKd5QGoQxWwyrxEXEJkBC5U/s1500/segera-dimulai.webp') center/cover no-repeat;
+    z-index:9999;
+  `;
+  videoWrapper.appendChild(dummyLayer);
 
-        // Setelah 3 detik, tampilkan overlay transparan
-        setTimeout(() => {
-          dummyLayer.style.display = "none";
+  // Setelah 3 detik, tampilkan overlay transparan
+  setTimeout(() => {
+    dummyLayer.style.display = "none";
 
-          const overlay = document.createElement("div");
-          overlay.style.cssText = `
-            position:fixed;top:0;left:0;width:100%;height:100%;
-            background:rgba(0,0,0,0);z-index:9999;cursor:pointer;
-          `;
-          videoWrapper.appendChild(overlay);
-            overlay.addEventListener("click", () => {
- const domains = [
+    const overlay = document.createElement("div");
+    overlay.style.cssText = `
+      position:fixed;top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,0);z-index:9999;cursor:pointer;
+    `;
+    videoWrapper.appendChild(overlay);
+
+    overlay.addEventListener("click", () => {
+      tampilkanModalIklan();
+      overlay.remove();
+    }, { once:true });
+
+  }, 3000);
+});
+
+// ✅ Fungsi Modal Iklan — DIPINDAH KE LUAR agar aman
+function tampilkanModalIklan() {
+  const domains = [
     "https://rajarayap.com",
     "https://rewangiklan.my.id/iklan.html?id=IKL000002",
     "https://rewangiklan.my.id/iklan.html?id=IKL000003",
@@ -684,15 +694,78 @@
     "https://rewangiklan.my.id/iklan.html?id=IKL000123",
     "https://caturbangunsentosa.blogspot.com",
     "https://ptdwiprima.blogspot.com"
-];
+  ];
   const randomDomain = domains[Math.floor(Math.random() * domains.length)];
-  window.open(randomDomain, "_blank");
-  overlay.remove();
-  iframe.style.display = "block";
-}, { once:true });
-}, 3000);
-});
-    </script>
+
+  const iframe = document.getElementById("filmIframe");
+
+  const modal = document.createElement("div");
+  modal.style.cssText = `
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.75); display: flex;
+    align-items: center; justify-content: center;
+    z-index: 9999999;
+  `;
+
+  modal.innerHTML = `
+    <div style="
+      background: #ffffff; color: #000000; width: 90%; max-width: 420px;
+      border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    ">
+      <div style="
+        background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+        padding: 14px 20px; display: flex; justify-content: space-between;
+        align-items: center;
+      ">
+        <span style="font-weight: 600; font-size: 15px;">📢 Informasi</span>
+        <button id="tutupModal" style="
+          background: none; border: none; color: #fff; font-size: 24px;
+          cursor: pointer; line-height: 1; opacity: 0.8;
+        ">&times;</button>
+      </div>
+      <div style="padding: 24px 20px; text-align: center;">
+        <p style="font-size: 15px; margin-bottom: 20px; line-height: 1.5;">
+          Terima kasih sudah mendukung kami! 🙏<br>
+          Silakan pilih:
+        </p>
+        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+          <button id="bukaIklan" style="
+            background: #2563eb; color: #fff; border: none; padding: 10px 24px;
+            border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer;
+          ">
+            ✅ Buka Halaman Baru
+          </button>
+          <button id="lewatiModal" style="
+            background: #e5e7eb; color: #374151; border: none; padding: 10px 24px;
+            border-radius: 8px; font-size: 15px; cursor: pointer;
+          ">
+            ▶️ Langsung Tonton
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  document.getElementById("tutupModal").onclick = () => {
+    modal.remove();
+    iframe.style.display = "block";
+  };
+
+  document.getElementById("lewatiModal").onclick = () => {
+    modal.remove();
+    iframe.style.display = "block";
+  };
+
+  document.getElementById("bukaIklan").onclick = () => {
+    window.open(randomDomain, "_blank");
+    modal.remove();
+    iframe.style.display = "block";
+  };
+}
+</script>
+
 
     <div class="watermark-logo">
       <img
